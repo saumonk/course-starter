@@ -95,27 +95,99 @@ const projects = [
   },
 ]
 
+function Monogram() {
+  return (
+    <svg className="monogram" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path
+        className="monogram__outline"
+        d="M50 5 89 27.5v45L50 95 11 72.5v-45Z"
+        pathLength="1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      <text className="monogram__letters" x="50" y="61" textAnchor="middle">AC</text>
+    </svg>
+  )
+}
+
+function NavigationSketch() {
+  return (
+    <svg className="hero__sketch" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="map-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0H0V16" fill="none" stroke="currentColor" strokeWidth=".65" />
+        </pattern>
+        <radialGradient id="map-fade">
+          <stop offset="55%" stopColor="white" />
+          <stop offset="100%" stopColor="black" />
+        </radialGradient>
+        <mask id="map-edge">
+          <circle cx="160" cy="160" r="158" fill="url(#map-fade)" />
+        </mask>
+      </defs>
+      <rect width="320" height="320" fill="url(#map-grid)" mask="url(#map-edge)" />
+      <g fill="none" stroke="currentColor">
+        <circle cx="160" cy="160" r="116" strokeDasharray="2 6" />
+        <circle cx="160" cy="160" r="78" opacity=".55" />
+        <path d="M96 162v-40h46v18m38 67h40v-49" strokeWidth="2" />
+      </g>
+      <g className="hero__route">
+        <path
+          d="M75 222h28c20 0 19-24 37-32l32-14c19-8 10-32 28-44l31-22"
+          fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
+        />
+        <circle cx="75" cy="222" r="5" fill="var(--navy)" stroke="currentColor" strokeWidth="2" />
+        <circle cx="231" cy="110" r="18" fill="currentColor" opacity=".08" />
+        <path d="m221 111 17-8-8 17-2-7Z" fill="currentColor" />
+      </g>
+    </svg>
+  )
+}
+
 export default function App() {
   return (
     <>
-      <header className="hero">
-        <p className="hero__eyebrow">Robotics & Autonomous Systems Engineer</p>
-        <h1 className="hero__name">Alex Chen（陈宇）</h1>
-        <p className="hero__intro">
-          专注于移动机器人自主决策、运动规划与控制系统研发，致力于将算法转化为稳定、可靠、可量产的机器人产品。
-        </p>
-        <ul className="hero__facts" aria-label="基本信息">
-          <li>上海，中国</li>
-          <li>5 年工作经验</li>
-          <li>硕士研究生</li>
-        </ul>
-        <a className="hero__action" href="#projects">
-          查看项目
+      <div className="intro-overlay" aria-hidden="true">
+        <Monogram />
+      </div>
+
+      <header id="top" className="site-header">
+        <a className="site-header__brand" href="#top" aria-label="Alex Chen（陈宇）">
+          <Monogram />
         </a>
+        <nav aria-label="章节导航">
+          <a href="#education">教育经历</a>
+          <a href="#experience">工作经历</a>
+          <a href="#projects">项目经历</a>
+        </nav>
       </header>
 
       <main>
-        <section className="section" aria-labelledby="education-title">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero__copy">
+            <p className="hero__eyebrow">Robotics & Autonomous Systems Engineer</p>
+            <h1 className="hero__name" id="hero-title">Alex Chen<span>（陈宇）</span></h1>
+            <p className="hero__intro">
+              专注于移动机器人自主决策、运动规划与控制系统研发，致力于将算法转化为稳定、可靠、可量产的机器人产品。
+            </p>
+            <ul className="hero__facts" aria-label="基本信息">
+              <li>上海，中国</li>
+              <li>5 年工作经验</li>
+              <li>硕士研究生</li>
+            </ul>
+            <a className="hero__action" href="#projects">
+              查看项目
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2v11m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </a>
+          </div>
+          <NavigationSketch />
+        </section>
+        <section className="section" id="education" aria-labelledby="education-title">
           <div className="section__heading">
             <p className="section__index">01</p>
             <h2 id="education-title">教育经历</h2>
@@ -140,7 +212,7 @@ export default function App() {
           </ol>
         </section>
 
-        <section className="section" aria-labelledby="experience-title">
+        <section className="section" id="experience" aria-labelledby="experience-title">
           <div className="section__heading">
             <p className="section__index">02</p>
             <h2 id="experience-title">工作经历</h2>
@@ -194,6 +266,10 @@ export default function App() {
           </ul>
         </section>
       </main>
+
+      <footer className="site-footer">
+        风格参考 · <a href="https://v4.brittanychiang.com/">Brittany Chiang v4</a>
+      </footer>
     </>
   )
 }
