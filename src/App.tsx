@@ -1,3 +1,5 @@
+import MemoryGame from './MemoryGame'
+
 const education = [
   {
     school: '上海交通大学',
@@ -162,6 +164,7 @@ export default function App() {
           <a href="#education">教育经历</a>
           <a href="#experience">工作经历</a>
           <a href="#projects">项目经历</a>
+          <a href="#memory-game">记忆翻牌</a>
         </nav>
       </header>
 
@@ -265,6 +268,7 @@ export default function App() {
             ))}
           </ul>
         </section>
+        <MemoryGame />
       </main>
 
       <footer className="site-footer">

@@ -1,0 +1,164 @@
+.memory-game__table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 80px);
+  padding: clamp(16px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.memory-game__message {
+  min-height: 3.3em;
+  margin: 0;
+  color: var(--text);
+}
+
+.memory-game__score {
+  display: flex;
+  gap: clamp(32px, 5vw, 68px);
+  margin: 20px 0 28px;
+}
+
+.memory-game__score dt,
+.memory-game__score small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.memory-game__score dd {
+  margin: 4px 0 0;
+  color: var(--mint);
+  font: 500 32px/1.2 var(--mono);
+}
+
+.memory-game__restart {
+  background: transparent;
+  color: var(--mint);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.memory-game__restart span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.memory-game__board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.memory-card {
+  position: relative;
+  aspect-ratio: 1.2;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mint);
+  font: inherit;
+  perspective: 700px;
+  cursor: pointer;
+}
+
+.memory-card[aria-disabled="true"] {
+  cursor: default;
+}
+
+.memory-game button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.memory-card__inner,
+.memory-card__front,
+.memory-card__back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.memory-card__inner {
+  transform-style: preserve-3d;
+}
+
+.memory-card[data-visible="true"] .memory-card__inner,
+.memory-card__front {
+  transform: rotateY(180deg);
+}
+
+.memory-card__front,
+.memory-card__back {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+}
+
+.memory-card__back {
+  background-color: var(--navy);
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1px);
+  background-size: 9px 9px;
+}
+
+.memory-card__back span {
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 4vw, 42px);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--muted);
+}
+
+.memory-card[aria-disabled="false"]:hover .memory-card__back,
+.memory-card__front {
+  border-color: var(--mint);
+}
+
+.memory-card__front {
+  background: var(--panel);
+  font-size: clamp(12px, 1.6vw, 15px);
+  line-height: 1.3;
+}
+
+.memory-card__icon {
+  font-size: clamp(18px, 3.5vw, 36px);
+}
+
+.memory-card[data-paired="true"] .memory-card__front {
+  border-color: #39736e;
+  background: #12343e;
+}
+
+.memory-card__check {
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .memory-game__table {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-game__message {
+    min-height: auto;
+  }
+
+  .memory-game__score {
+    margin: 14px 0 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .memory-card__inner {
+    transition: transform 230ms ease;
+  }
+}
