@@ -15,6 +15,17 @@
   color: var(--text);
 }
 
+.memory-game__help {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.memory-game__help kbd {
+  color: var(--text);
+  font-family: var(--mono);
+}
+
 .memory-game__score {
   display: flex;
   gap: clamp(32px, 5vw, 68px);
@@ -146,10 +157,6 @@
 @media (max-width: 700px) {
   .memory-game__table {
     grid-template-columns: 1fr;
-  }
-
-  .memory-game__message {
-    min-height: auto;
   }
 
   .memory-game__score {
